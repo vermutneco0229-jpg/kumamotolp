@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>くまもと応援型補助金対応｜Instagram集客・動画制作・広告運用サービス</title>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #c41e3a;
+      --primary-dark: #a01830;
+      --accent: #d4a843;
+      --dark: #1a1a2e;
+      --gray: #f5f5f7;
+      --text: #333;
+      --text-light: #666;
+      --white: #fff;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, #2d1b4e 50%, var(--primary-dark) 100%);
+      color: var(--white);
+      padding: 60px 20px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 50%, rgba(196, 30, 58, 0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 50%, rgba(212, 168, 67, 0.1) 0%, transparent 50%);
+      animation: float 15s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-2%, 2%); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), #e8c45a);
+      color: var(--dark);
+      padding: 8px 28px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .highlight {
+      color: var(--accent);
+    }
+
+    .hero h1 .underline {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 2px;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 20px);
+      opacity: 0.9;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), #e02050);
+      color: var(--white);
+      padding: 18px 50px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 20px rgba(196, 30, 58, 0.4);
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(196, 30, 58, 0.5);
+    }
+
+    /* ===== SECTION COMMON ===== */
+    .section {
+      padding: 80px 20px;
+    }
+
+    .section-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--text-light);
+      font-size: 15px;
+    }
+
+    .section-title .title-bar {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      margin: 16px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== PROBLEM ===== */
+    .problem {
+      background: var(--gray);
+    }
+
+    .problem-list {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .problem-list li {
+      background: var(--white);
+      padding: 20px 24px;
+      border-radius: 12px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .problem-list li::before {
+      content: "😥";
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .problem-arrow {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 40px;
+      color: var(--primary);
+    }
+
+    .problem-solution {
+      text-align: center;
+      margin-top: 20px;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* ===== SUBSIDY INFO ===== */
+    .subsidy {
+      background: linear-gradient(135deg, #fff8e7, #fff3d4);
+    }
+
+    .subsidy-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border: 2px solid var(--accent);
+    }
+
+    .subsidy-card h3 {
+      font-size: 22px;
+      color: var(--dark);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .subsidy-card h3 span {
+      color: var(--primary);
+    }
+
+    .subsidy-points {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .subsidy-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .subsidy-points li .icon {
+      background: var(--accent);
+      color: var(--white);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .subsidy-highlight {
+      text-align: center;
+      margin-top: 30px;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 12px;
+      color: var(--white);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid #eee;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .service-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 20px;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    .service-tag {
+      display: inline-block;
+      background: #fef3f5;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-top: 14px;
+    }
+
+    .service-price {
+      margin-top: 16px;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .service-price .yen {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .service-price .from {
+      font-size: 13px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* ===== LOGO TICKER ===== */
+    .logo-ticker {
+      padding: 50px 0;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .logo-ticker .section-title {
+      margin-bottom: 30px;
+    }
+
+    .logo-track-wrapper {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .logo-track-wrapper::before,
+    .logo-track-wrapper::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .logo-track-wrapper::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--white), transparent);
+    }
+
+    .logo-track-wrapper::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--white), transparent);
+    }
+
+    .logo-track {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      animation: scroll-logos 25s linear infinite;
+      width: max-content;
+    }
+
+    .logo-track img {
+      height: 60px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      opacity: 0.85;
+      transition: opacity 0.3s;
+    }
+
+    .logo-track img:hover {
+      opacity: 1;
+    }
+
+    @keyframes scroll-logos {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== RESULTS ===== */
+    .results {
+      background: linear-gradient(135deg, var(--dark), #2d1b4e);
+      color: var(--white);
+    }
+
+    .results .section-title h2 {
+      color: var(--white);
+    }
+
+    .results .section-title p {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .result-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .result-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .result-card .result-industry {
+      display: inline-block;
+      background: rgba(212, 168, 67, 0.2);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .result-card .result-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .result-card .result-highlight {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    /* ===== PORTFOLIO ===== */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .portfolio-phone {
+      background: #1a1a1a;
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    .portfolio-phone::before {
+      content: "";
+      display: block;
+      width: 40%;
+      height: 6px;
+      background: #333;
+      border-radius: 3px;
+      margin: 0 auto 8px;
+    }
+
+    .portfolio-phone-screen {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .portfolio-phone-screen img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .portfolio-phone::after {
+      content: "";
+      display: block;
+      width: 30%;
+      height: 4px;
+      background: #333;
+      border-radius: 2px;
+      margin: 8px auto 0;
+    }
+
+    .service-price-note {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* ===== INSTAGRAM FEATURE ===== */
+    .instagram-feature {
+      background: linear-gradient(135deg, #f8f0ff, #fff0f5);
+    }
+
+    .feature-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .feature-text h3 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .feature-text h3 span {
+      color: var(--primary);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .feature-list li .check {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .feature-visual {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .phone-mock {
+      width: 200px;
+      height: 360px;
+      background: linear-gradient(180deg, #f0f0f0, #e0e0e0);
+      border-radius: 30px;
+      margin: 0 auto;
+      padding: 15px;
+      position: relative;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #833ab4, #fd1d1d, #fcb045);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .phone-screen .ig-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .feature-content {
+        grid-template-columns: 1fr;
+      }
+      .feature-visual {
+        order: -1;
+      }
+    }
+
+    /* ===== FLOW ===== */
+    .flow {
+      background: var(--gray);
+    }
+
+    .flow-steps {
+      display: grid;
+      gap: 0;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .flow-step {
+      display: flex;
+      gap: 20px;
+      padding: 30px 0;
+      position: relative;
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      top: 70px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--primary), var(--accent));
+    }
+
+    .flow-number {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .flow-body h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .flow-body p {
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    /* ===== REASON ===== */
+    .reason-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .reason-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border-top: 4px solid var(--primary);
+    }
+
+    .reason-card h3 {
+      font-size: 18px;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .reason-card p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: linear-gradient(135deg, var(--dark), #2d1b4e);
+      color: var(--white);
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .cta h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      font-size: 16px;
+      opacity: 0.85;
+      margin-bottom: 36px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 18px 44px;
+      border-radius: 50px;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .cta-btn-primary {
+      background: linear-gradient(135deg, var(--primary), #e02050);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(196, 30, 58, 0.4);
+    }
+
+    .cta-btn-secondary {
+      background: var(--white);
+      color: var(--dark);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .cta-note {
+      margin-top: 20px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    /* ===== VOICE ===== */
+    .voice {
+      background: linear-gradient(135deg, #f9f9f9, #f0f0f5);
+    }
+
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .voice-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .voice-card .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+    }
+
+    .voice-card .video-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .voice-salon {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 20px 24px;
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 40px;
+    }
+
+    .voice-salon p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    .voice-salon strong {
+      color: var(--dark);
+    }
+
+    @media (max-width: 480px) {
+      .voice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== FAQ ===== */
+    .faq {
+      background: var(--gray);
+    }
+
+    .faq-list {
+      max-width: 700px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    .faq-q {
+      padding: 20px 24px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.2s;
+    }
+
+    .faq-q:hover {
+      background: #fafafa;
+    }
+
+    .faq-q::before {
+      content: "Q";
+      background: var(--primary);
+      color: var(--white);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .faq-a {
+      padding: 0 24px 20px 64px;
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.8;
+      display: none;
+    }
+
+    .faq-item.active .faq-a {
+      display: block;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 13px;
+    }
+
+    /* ===== FLOATING CTA ===== */
+    .floating-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(26, 26, 46, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      z-index: 100;
+      transform: translateY(100%);
+      transition: transform 0.4s;
+    }
+
+    .floating-cta.show {
+      transform: translateY(0);
+    }
+
+    .floating-cta p {
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .floating-cta a {
+      background: linear-gradient(135deg, var(--primary), #e02050);
+      color: var(--white);
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 480px) {
+      .floating-cta {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+    /* ===== CUSTOM CURSOR ===== */
+    body {
+      cursor: none;
+    }
+
+    a, button, .faq-q {
+      cursor: none;
+    }
+
+    .cursor {
+      width: 16px;
+      height: 16px;
+      background: rgba(212, 168, 67, 0.6);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .cursor-follower {
+      width: 40px;
+      height: 40px;
+      background: rgba(212, 168, 67, 0.12);
+      border: 1.5px solid rgba(212, 168, 67, 0.25);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    }
+
+    .cursor.hover {
+      transform: translate(-50%, -50%) scale(0.6);
+      background: rgba(212, 168, 67, 0.9);
+    }
+
+    .cursor-follower.hover {
+      width: 60px;
+      height: 60px;
+      background: rgba(212, 168, 67, 0.08);
+      border-color: rgba(212, 168, 67, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .cursor, .cursor-follower {
+        display: none;
+      }
+      body, a, button, .faq-q {
+        cursor: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">くまもと応援型補助金 対応</span>
+      <h1>
+        補助金を活用して<br>
+        <span class="highlight">集客力</span>を最大化しませんか？
+      </h1>
+      <p class="hero-sub">
+        Instagram構築・動画制作・チラシ作成・広告運用まで<br>
+        <strong>ワンストップ</strong>でお任せください
+      </p>
+      <a href="https://lin.ee/gNxGB2C" target="_blank" class="hero-cta">無料相談はこちら</a>
+    </div>
+  </section>
+
+  <!-- ===== PROBLEM ===== -->
+  <section class="section problem">
+    <div class="section-inner">
+      <div class="section-title">
+        <h2>こんなお悩みありませんか？</h2>
+        <div class="title-bar"></div>
+      </div>
+      <ul class="problem-list">
+        <li>補助金を申請したいが、何に使えばいいかわからない</li>
+        <li>ホームページを作りたいが、費用が高くて手が出せない</li>
+        <li>SNSは毎日投稿しないと意味がないと思っている</li>
+        <li>バズを狙ったSNS運用に疲れている</li>
+        <li>集客を強化したいが、ターゲットに届いている実感がない</li>
+      </ul>
+      <div class="problem-arrow">&#9660;</div>
+      <p class="problem-solution">
+        そのお悩み、私たちが<br class="sp-only">すべて解決します！
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== SUBSIDY INFO ===== -->
+  <section class="section subsidy">
+    <div class="section-inner">
+      <div class="section-title">
+        <h2>くまもと応援型補助金とは？</h2>
+        <div class="title-bar"></div>
+      </div>
+      <div class="subsidy-card">
+        <h3>熊本県の事業者を応援する<span>補助金制度</span></h3>
+        <ul class="subsidy-points">
+          <li>
+            <span class="icon">&#10003;</span>
+            <span>販路拡大や業務効率化に取り組む熊本県内の中小企業・個人事業主が対象</span>
+          </li>
+          <li>
+            <span class="icon">&#10003;</span>
+            <span>広告宣伝費、ウェブサイト関連費、動画制作費などが補助対象経費に含まれます</span>
+          </li>
+          <li>
+            <span class="icon">&#10003;</span>
+            <span>補助金を活用することで、自己負担を抑えながら集客施策を実施できます</span>
+          </li>
+        </ul>
+        <div class="subsidy-highlight">
+          私たちのサービスは補助対象経費に該当します
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-title">
+        <h2>提供サービス一覧</h2>
+        <p>補助金を最大限に活用できるサービスをご用意</p>
+        <div class="title-bar"></div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">📱</div>
+          <h3>企業HP型<br>Instagram構築</h3>
+          <p>バズを狙わない。毎日投稿しなくていい。Instagramをホームページのように構築し、Meta広告で狙ったターゲットにだけ届けるスマートな集客を実現します。</p>
+          <p class="service-price-note">集客版・採用版で制作可能</p>
+          <div class="service-price"><span class="yen">¥</span>30<span class="yen">万円〜</span></div>
+          <span class="service-tag">人気No.1</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">👥</div>
+          <h3>採用HP型<br>Instagram構築</h3>
+          <p>求職者に向けたInstagramを採用ホームページとして構築。企業の魅力や働く環境を発信し、採用コストを抑えながら理想の人材獲得につなげます。</p>
+          <div class="service-price"><span class="yen">¥</span>30<span class="yen">万円〜</span></div>
+          <span class="service-tag">採用強化</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎬</div>
+          <h3>企業PR動画制作</h3>
+          <p>企業やサービスの魅力を伝えるPR動画を制作。営業ツールとしてもWebサイト掲載用としても活用でき、お客様の心を掴む映像をお届けします。</p>
+          <div class="service-price"><span class="yen">¥</span>20<span class="yen">万円〜</span></div>
+          <span class="service-tag">補助金対応</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📹</div>
+          <h3>PRショート動画制作</h3>
+          <p>SNSで拡散力の高いショート動画を制作。リールやTikTokに最適なフォーマットで、短時間でサービスの魅力を伝えます。</p>
+          <div class="service-price"><span class="yen">¥</span>10<span class="yen">万円〜</span></div>
+          <span class="service-tag">補助金対応</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📄</div>
+          <h3>チラシ制作</h3>
+          <p>デザイン性の高いチラシを制作。ターゲットに響くキャッチコピーとレイアウトで、手に取ってもらえるチラシをご提案します。</p>
+          <p class="service-price-note">A4片面〜</p>
+          <div class="service-price"><span class="yen">¥</span>5<span class="yen">万円〜</span></div>
+          <span class="service-tag">補助金対応</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📢</div>
+          <h3>Meta広告<br>制作・運用代行</h3>
+          <p>Instagram・Facebook広告の制作から運用までお任せください。ターゲット設定から効果測定まで、費用対効果の高いMeta広告運用を実現します。</p>
+          <p class="service-price-note">※詳細は要相談</p>
+          <div class="service-price"><span class="yen">¥</span>5<span class="yen">万円〜</span></div>
+          <span class="service-tag">補助金対応</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💻</div>
+          <h3>LP制作</h3>
+          <p>サービスや商品の魅力を1ページに凝縮したランディングページを制作。集客や問い合わせにつながる構成とデザインでお届けします。</p>
+          <div class="service-price"><span class="yen">¥</span>15<span class="yen">万円〜</span></div>
+          <span class="service-tag">補助金対応</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INSTAGRAM FEATURE ===== -->
+  <section class="section instagram-feature">
+    <div class="section-inner">
+      <div class="feature-content">
+        <div class="feature-text">
+          <h3>バズらなくていい。<br>毎日投稿しなくていい。<br><span>"届けたい人にだけ届く"</span><br>Instagram運用</h3>
+          <ul class="feature-list">
+            <li><span class="check">&#10003;</span><span>Instagramをホームページのように構築</span></li>
+            <li><span class="check">&#10003;</span><span>バズを狙わない、成果に直結するコンテンツ設計</span></li>
+            <li><span class="check">&#10003;</span><span>毎日投稿不要。少ない投稿でも成果が出る仕組み</span></li>
+            <li><span class="check">&#10003;</span><span>Meta広告でターゲットにのみ的確にリーチ</span></li>
+            <li><span class="check">&#10003;</span><span>認知から集客・成果まで直接つながる導線設計</span></li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="phone-mock">
+            <div class="phone-screen">
+              <div class="ig-icon">&#9741;</div>
+              <div>Instagram</div>
+              <div style="font-size:11px; margin-top:8px; opacity:0.8;">ホームページのように<br>構築・運用</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOGO TICKER ===== -->
+  <section class="logo-ticker">
+    <div class="section-title">
+      <h2>支援企業</h2>
+      <div class="title-bar"></div>
+    </div>
+    <div class="logo-track-wrapper">
+      <div class="logo-track">
+        <img src="images/logos/logo_01.jpg" alt="支援企業1">
+        <img src="images/logos/logo_02.png" alt="支援企業2">
+        <img src="images/logos/logo_03.png" alt="支援企業3">
+        <img src="images/logos/logo_04.png" alt="支援企業4">
+        <img src="images/logos/logo_05.png" alt="支援企業5">
+        <img src="images/logos/logo_06.svg" alt="支援企業6">
+        <img src="images/logos/logo_07.png" alt="支援企業7">
+        <img src="images/logos/logo_08.png" alt="支援企業8">
+        <img src="images/logos/logo_09.png" alt="支援企業9">
+        <img src="images/logos/logo_10.png" alt="支援企業10">
+        <img src="images/logos/logo_11.jpg" alt="支援企業11">
+        <!-- 繰り返し（シームレスループ用） -->
+        <img src="images/logos/logo_01.jpg" alt="支援企業1">
+        <img src="images/logos/logo_02.png" alt="支援企業2">
+        <img src="images/logos/logo_03.png" alt="支援企業3">
+        <img src="images/logos/logo_04.png" alt="支援企業4">
+        <img src="images/logos/logo_05.png" alt="支援企業5">
+        <img src="images/logos/logo_06.svg" alt="支援企業6">
+        <img src="images/logos/logo_07.png" alt="支援企業7">
+        <img src="images/logos/logo_08.png" alt="支援企業8">
+        <img src="images/logos/logo_09.png" alt="支援企業9">
+        <img src="images/logos/logo_10.png" alt="支援企業10">
+        <img src="images/logos/logo_11.jpg" alt="支援企業11">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS ===== -->
+  <section class="section results">
+    <div class="section-inner">
+      <div class="section-title">
+        <h2>サポート成果</h2>
+        <p>Instagram構築×Meta広告運用で多くの事業者様が成果を実感</p>
+        <div class="title-bar"></div>
+      </div>
+      <div class="results-grid">
+        <div class="result-card">
+          <span class="result-industry">鍼灸院</span>
+          <p class="result-text">新規0の鍼灸院がInstagram構築×Meta広告運用で<br><span class="result-highlight">3ヶ月で満席に</span></p>
+        </div>
+        <div class="result-card">
+          <span class="result-industry">鍼灸整骨院</span>
+          <p class="result-text">月商120万円→<br><span class="result-highlight">月商220万円へ！</span></p>
+        </div>
+        <div class="result-card">
+          <span class="result-industry">美容室</span>
+          <p class="result-text">広告費たった2,000円で<br><span class="result-highlight">月に18名を集客</span></p>
+        </div>
+        <div class="result-card">
+          <span class="result-industry">アイリスト採用</span>
+          <p class="result-text">広告費2万円で<br><span class="result-highlight">1ヶ月でアイリストを採用</span></p>
+        </div>
+        <div class="result-card">
+          <span class="result-industry">ヤシ販売</span>
+          <p class="result-text">単価50万円のヤシの販売に<br><span class="result-highlight">問い合わせ多数！</span></p>
+        </div>
+        <div class="result-card">
+          <span class="result-industry">ホワイトニングサロン</span>
+          <p class="result-text">5店舗すべてで<br><span class="result-highlight">オープンから黒字化</span></p>
+        </div>
+        <div class="result-card">
+          <span class="result-industry">植物専門店</span>
+          <p class="result-text">赤字だった店舗が<br><span class="result-highlight">1ヶ月で黒字化＆月商3倍へ</span></p>
+        </div>
+        <div class="result-card">
+          <span class="result-industry">技術講座</span>
+          <p class="result-text">リラクゼーション技術講座で<br><span class="result-highlight">月8名集客・264万円の売上</span></p>
+        </div>
+        <div class="result-card">
+          <span class="result-industry">高性能住宅</span>
+          <p class="result-text">Instagramのみで<br><span class="result-highlight">高性能住宅を8棟成約</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO ===== -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-title">
+        <h2>サポート実績</h2>
+        <p>これまでに構築をサポートしたInstagramアカウント</p>
+        <div class="title-bar"></div>
+      </div>
+      <div class="portfolio-grid">
+        <div class="portfolio-phone">
+          <div class="portfolio-phone-screen">
+            <img src="images/optimized/IMG_4662.jpg" alt="サポート実績1">
+          </div>
+        </div>
+        <div class="portfolio-phone">
+          <div class="portfolio-phone-screen">
+            <img src="images/optimized/IMG_4663.jpg" alt="サポート実績2">
+          </div>
+        </div>
+        <div class="portfolio-phone">
+          <div class="portfolio-phone-screen">
+            <img src="images/optimized/IMG_4664.jpg" alt="サポート実績3">
+          </div>
+        </div>
+        <div class="portfolio-phone">
+          <div class="portfolio-phone-screen">
+            <img src="images/optimized/IMG_4665.jpg" alt="サポート実績4">
+          </div>
+        </div>
+        <div class="portfolio-phone">
+          <div class="portfolio-phone-screen">
+            <img src="images/optimized/IMG_4666.jpg" alt="サポート実績5">
+          </div>
+        </div>
+        <div class="portfolio-phone">
+          <div class="portfolio-phone-screen">
+            <img src="images/optimized/IMG_4667.jpg" alt="サポート実績6">
+          </div>
+        </div>
+        <div class="portfolio-phone">
+          <div class="portfolio-phone-screen">
+            <img src="images/optimized/IMG_4668.jpg" alt="サポート実績7">
+          </div>
+        </div>
+        <div class="portfolio-phone">
+          <div class="portfolio-phone-screen">
+            <img src="images/optimized/IMG_4669.jpg" alt="サポート実績8">
+          </div>
+        </div>
+        <div class="portfolio-phone">
+          <div class="portfolio-phone-screen">
+            <img src="images/optimized/IMG_4670.jpg" alt="サポート実績9">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FLOW ===== -->
+  <section class="section flow">
+    <div class="section-inner">
+      <div class="section-title">
+        <h2>ご利用の流れ</h2>
+        <p>お問い合わせから納品まで、しっかりサポートします</p>
+        <div class="title-bar"></div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-number">1</div>
+          <div class="flow-body">
+            <h3>無料相談・ヒアリング</h3>
+            <p>現在の課題やご要望をお聞かせください。最適なプランをご提案します。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">2</div>
+          <div class="flow-body">
+            <h3>お見積り・プランご提案</h3>
+            <p>ご要望に合わせた最適なプランとお見積りをご提案します。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">3</div>
+          <div class="flow-body">
+            <h3>制作開始</h3>
+            <p>ご契約後、具体的な制作作業に入ります。</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">4</div>
+          <div class="flow-body">
+            <h3>納品・運用開始</h3>
+            <p>完成物を納品し、運用のサポートも継続して行います。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY US ===== -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-title">
+        <h2>選ばれる4つの理由</h2>
+        <div class="title-bar"></div>
+      </div>
+      <div class="reason-grid">
+        <div class="reason-card">
+          <h3>&#x1f3af; ワンストップ対応</h3>
+          <p>Instagram構築から動画制作、チラシ、広告運用まで、すべてまとめてお任せいただけます。複数の業者に依頼する手間がなく、統一感のあるブランディングが可能です。</p>
+        </div>
+        <div class="reason-card">
+          <h3>&#x1f4b0; 補助金活用で負担軽減</h3>
+          <p>くまもと応援型補助金に対応したサービス設計。補助金を活用することで、お客様の自己負担を最小限に抑えられます。</p>
+        </div>
+        <div class="reason-card">
+          <h3>&#x1f4c8; 集客成果にコミット</h3>
+          <p>「作って終わり」ではなく、集客につながる仕組みづくりを重視。運用代行や改善提案で、継続的な成果を追求します。</p>
+        </div>
+        <div class="reason-card">
+          <h3>&#x1f4cd; 熊本の事業者だから安心</h3>
+          <p>私たちも熊本の事業者です。動画やチラシの撮影が必要な場合は、直接お伺いして対応することが可能です。オンラインだけでなく、対面でのサポートも行えます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section faq">
+    <div class="section-inner">
+      <div class="section-title">
+        <h2>よくあるご質問</h2>
+        <div class="title-bar"></div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item active">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+            Instagramのアカウントを持っていなくても大丈夫ですか？
+          </div>
+          <div class="faq-a">
+            もちろんです。アカウントの開設から設定、運用までトータルでサポートいたします。既存アカウントのリニューアルも対応可能です。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+            どのくらいの期間で完成しますか？
+          </div>
+          <div class="faq-a">
+            Instagram構築は約6〜8週間、動画制作は約4週間、チラシ制作は約3週間が目安です。補助金のスケジュールに合わせて対応いたします。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+            複数のサービスをまとめて依頼できますか？
+          </div>
+          <div class="faq-a">
+            はい、むしろまとめてご依頼いただくことで、統一感のあるブランディングが可能になり、補助金も有効に活用できます。セットプランもご用意しておりますので、お気軽にご相談ください。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">
+            熊本県外の事業者でも利用できますか？
+          </div>
+          <div class="faq-a">
+            くまもと応援型補助金は熊本県内の事業者が対象となります。ただし、サービス自体は全国対応しておりますので、補助金を使わないプランでのご依頼も可能です。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VOICE ===== -->
+  <section class="section voice">
+    <div class="section-inner">
+      <div class="section-title">
+        <h2>お客様の声</h2>
+        <p>店舗ビジネスのマーケティングを学べるオンラインサロン「マーケティングジム」会員様の実績</p>
+        <div class="title-bar"></div>
+      </div>
+      <div class="voice-salon">
+        <p>弊社が運営する<strong>オンラインサロン「マーケティングジム」</strong>では、<br>店舗業の方を対象にマーケティングを学べる環境を提供しています。<br>多数の会員様が成果を出されています。</p>
+      </div>
+      <div class="voice-grid">
+        <div class="voice-card">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/WyyaL3AI2W8" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+        <div class="voice-card">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/QBGpGhvCBZI" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+        <div class="voice-card">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/k9WaZFzF5YQ" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+        <div class="voice-card">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/PvxXviZppAY" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+        <div class="voice-card">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/jqYFbK09mO4" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="section cta" id="contact">
+    <h2>まずは無料相談から<br>お気軽にどうぞ</h2>
+    <p>お客様の課題に合った最適なプランをご提案いたします。</p>
+    <div class="cta-buttons">
+      <a href="https://lin.ee/gNxGB2C" target="_blank" class="cta-btn cta-btn-primary">LINEで無料相談する</a>
+    </div>
+    <p class="cta-note">※ 相談は無料です。お気軽にお問い合わせください。</p>
+  </section>
+
+  <!-- ===== COMPANY ===== -->
+  <section class="section" style="background: #f5f5f7;">
+    <div class="section-inner">
+      <div class="section-title">
+        <h2>企業情報</h2>
+        <div class="title-bar"></div>
+      </div>
+      <table style="width:100%; max-width:700px; margin:0 auto; border-collapse:collapse; font-size:15px;">
+        <tr style="border-bottom:1px solid #e0e0e0;">
+          <th style="padding:16px 12px; text-align:left; width:30%; color:#1a1a2e; font-weight:700; vertical-align:top;">会社名</th>
+          <td style="padding:16px 12px;">株式会社虎の巻</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e0e0e0;">
+          <th style="padding:16px 12px; text-align:left; color:#1a1a2e; font-weight:700; vertical-align:top;">代表者名</th>
+          <td style="padding:16px 12px;">代表取締役社長　加悦 美里</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e0e0e0;">
+          <th style="padding:16px 12px; text-align:left; color:#1a1a2e; font-weight:700; vertical-align:top;">所在地</th>
+          <td style="padding:16px 12px;">熊本県上益城郡御船町大字上野1962番地</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e0e0e0;">
+          <th style="padding:16px 12px; text-align:left; color:#1a1a2e; font-weight:700; vertical-align:top;">資本金</th>
+          <td style="padding:16px 12px;">4,000,000円</td>
+        </tr>
+        <tr>
+          <th style="padding:16px 12px; text-align:left; color:#1a1a2e; font-weight:700; vertical-align:top;">事業内容</th>
+          <td style="padding:16px 12px; line-height:1.8;">
+            マーケティング、広告代理店<br>
+            映像制作、PR動画制作<br>
+            インスタグラム集客・採用支援<br>
+            デザイン制作<br>
+            オンラインサロン
+          </td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 株式会社虎の巻 All Rights Reserved.</p>
+  </footer>
+
+  <!-- ===== FLOATING CTA ===== -->
+  <div class="floating-cta" id="floatingCta">
+    <p>補助金を活用して集客力UP</p>
+    <a href="https://lin.ee/gNxGB2C" target="_blank">今すぐ無料相談</a>
+  </div>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursorFollower');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      follower.style.left = e.clientX + 'px';
+      follower.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('a, button, .faq-q, .service-card, .cta-btn').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.classList.add('hover');
+        follower.classList.add('hover');
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.classList.remove('hover');
+        follower.classList.remove('hover');
+      });
+    });
+
+    // Show floating CTA after scrolling
+    const floatingCta = document.getElementById('floatingCta');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        floatingCta.classList.add('show');
+      } else {
+        floatingCta.classList.remove('show');
+      }
+    });
+  </script>
+
+</body>
+</html>
